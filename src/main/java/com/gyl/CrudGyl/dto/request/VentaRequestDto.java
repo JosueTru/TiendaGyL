@@ -8,8 +8,7 @@ import java.util.List;
 
 public record VentaRequestDto(
 
-        @NotNull(message = "La fecha es obligatoria")
-        LocalDate fecha_venta,
+
 
         @NotNull(message = "El cliente es obligatorio")
         Long idCliente,

@@ -10,4 +10,6 @@ import java.util.List;
 public interface TipoProductoRepository extends JpaRepository<TipoProducto, Long> {
     List<TipoProducto> findByNombreContaining(String nombre);
 
+    List<TipoProducto> findByDeleteFechaIsNull();
+
 }

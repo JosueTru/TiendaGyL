@@ -21,7 +21,8 @@ public class ProductoServiceImpl implements ProductoService {
     private ProductoRepository productoRepository;
     private TipoProductoRepository tipoProductoRepository;
 
-    public ProductoServiceImpl(ProductoRepository productoRepository) {
+    public ProductoServiceImpl(ProductoRepository productoRepository,
+                               TipoProductoRepository tipoProductoRepository) {
         this.productoRepository = productoRepository;
         this.tipoProductoRepository = tipoProductoRepository;
     }
@@ -51,6 +52,9 @@ public class ProductoServiceImpl implements ProductoService {
                 .map(ProductoMapper::toResponseDto)
                 .toList();
     }
+
+
+
 
 
 

@@ -7,6 +7,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name="productos")
 @Getter
@@ -32,6 +34,10 @@ public class Producto {
     @ManyToOne
     @JoinColumn(name = "id_tipo_producto")
     private TipoProducto tipoProducto;
+
+
+    @Column(name = "delete_fecha")
+    private LocalDateTime deleteFecha;
 
 
 

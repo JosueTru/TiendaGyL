@@ -30,7 +30,7 @@ public class ClienteController {
         return clienteService.listar();
     }
 
-    @PostMapping("/{id}")
+    @GetMapping("/{id}")
     public ClienteReponseDto buscarPorId (@PathVariable Long id){
         return clienteService.buscarPorId(id);
     }

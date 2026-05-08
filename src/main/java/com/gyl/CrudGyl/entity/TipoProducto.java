@@ -9,6 +9,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
@@ -33,4 +34,8 @@ public class TipoProducto {
 
     @OneToMany(mappedBy = "tipoProducto")
     private List<Producto> productos;
+
+
+    @Column(name = "delete_fecha")
+    private LocalDateTime deleteFecha;
 }

@@ -13,5 +13,7 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
     List<Producto> findByNombre(String nombre);
     List<Producto> findByStock(Integer stock);
 
+    List<Producto> findByDeleteFechaIsNull();
+
 
 }
