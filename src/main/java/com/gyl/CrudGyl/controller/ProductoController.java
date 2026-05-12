@@ -51,5 +51,8 @@ public class ProductoController {
     }
 
 
-
+    @PatchMapping("/alta/{id}")
+    public void darDeAlta(@PathVariable Long id) {
+        productoService.darDeAlta(id);
+    }
 }

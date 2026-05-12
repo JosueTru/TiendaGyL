@@ -15,5 +15,8 @@ public interface ClienteService {
 
     ClienteReponseDto actualizar(Long id, ClienteRequestDto dto);
 
-    void eliminar(Long id);
+    void darDeBaja(Long id);
+
+
+    void darDeAlta(Long id);
 }

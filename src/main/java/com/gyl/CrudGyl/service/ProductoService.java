@@ -18,4 +18,7 @@ public interface ProductoService {
    void eliminar(Long id);
 
    List<ProductResponseDto> busquedaNombre(String nombre);
+
+   void darDeAlta(Long id);
+
 }

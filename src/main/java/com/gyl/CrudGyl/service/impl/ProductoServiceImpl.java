@@ -6,12 +6,14 @@ import com.gyl.CrudGyl.dto.request.ProductoRequestDto;
 import com.gyl.CrudGyl.entity.Producto;
 import com.gyl.CrudGyl.entity.TipoProducto;
 import com.gyl.CrudGyl.exception.RecursosNoEncontradoException;
+import com.gyl.CrudGyl.mapper.ClienteMapper;
 import com.gyl.CrudGyl.mapper.ProductoMapper;
 import com.gyl.CrudGyl.repository.ProductoRepository;
 import com.gyl.CrudGyl.repository.TipoProductoRepository;
 import com.gyl.CrudGyl.service.ProductoService;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -47,7 +49,7 @@ public class ProductoServiceImpl implements ProductoService {
 
     @Override
     public List<ProductResponseDto> listar() {
-        return productoRepository.findAll()
+        return productoRepository.findByDeleteFechaIsNull()
                 .stream()
                 .map(ProductoMapper::toResponseDto)
                 .toList();
@@ -62,9 +64,10 @@ public class ProductoServiceImpl implements ProductoService {
     public ProductResponseDto buscarPorId(Long id) {
 
         return productoRepository.findById(id)
+                .filter(p -> p.getDeleteFecha() == null)
                 .map(ProductoMapper::toResponseDto)
                 .orElseThrow(()-> new RecursosNoEncontradoException(
-                        "No se encontro el Id " + id
+                        "El producto esta dado de baja" + id
                 ));
     }
 
@@ -86,11 +89,29 @@ public class ProductoServiceImpl implements ProductoService {
 
     @Override
     public void eliminar(Long id) {
-        Producto producto  = productoRepository.findById(id)
-                .orElseThrow(()-> new RecursosNoEncontradoException(
-                        "No se encontro el id " + id
+        Producto producto = productoRepository.findById(id)
+                .orElseThrow(() -> new RecursosNoEncontradoException(
+                        "No se encontro el producto con id " + id
                 ));
-        productoRepository.delete(producto);
+        producto.setDeleteFecha(LocalDateTime.now());
+        productoRepository.save(producto);
+    }
+
+    @Override
+    public void darDeAlta(Long id) {
+        Producto producto = productoRepository.findById(id)
+                .orElseThrow(() -> new RecursosNoEncontradoException(
+                        "No se encontro el producto con id " + id
+                ));
+
+        if (producto.getDeleteFecha() == null) {
+            throw new RecursosNoEncontradoException(
+                    "El producto con id " + id + " ya está activo"
+            );
+        }
+
+        producto.setDeleteFecha(null);
+        productoRepository.save(producto);
     }
 
 

@@ -1,5 +1,6 @@
 package com.gyl.CrudGyl.service;
 
+import com.gyl.CrudGyl.dto.request.TipoProductoRequestDto;
 import com.gyl.CrudGyl.dto.request.VentaRequestDto;
 import com.gyl.CrudGyl.dto.response.VentaResponseDto;
 
@@ -13,5 +14,5 @@ public interface VentaService {
 
     VentaResponseDto buscarPorId(Long id);
 
-
+    List<VentaResponseDto> listarPorId(Long id);
 }

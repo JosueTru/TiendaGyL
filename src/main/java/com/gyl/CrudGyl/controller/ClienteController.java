@@ -43,10 +43,16 @@ public class ClienteController {
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void eliminar(@PathVariable Long id){
-         clienteService.eliminar(id);
+         clienteService.darDeBaja(id);
     }
 
 
+
+    @PatchMapping("/alta/{id}")
+    public void darDeAlta(@PathVariable Long id) {
+    clienteService.darDeAlta(id);
+
     }
+}
 
 

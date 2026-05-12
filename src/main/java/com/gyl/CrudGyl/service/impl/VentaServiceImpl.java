@@ -76,7 +76,7 @@ public class VentaServiceImpl implements VentaService {
             productoRepository.save(producto);
         }
 
-        // 4. Actualizar el total en la venta
+        // actualiza el total
         venta.setTotal(total);
         venta.setDetalleVentas(detalles);
         venta = ventaRepository.save(venta);
@@ -91,6 +91,20 @@ public class VentaServiceImpl implements VentaService {
     @Override
     public List<VentaResponseDto> listar() {
         return ventaRepository.findAll()
+                .stream()
+                .map(VentaMapper::toResponseDto)
+                .toList();
+    }
+
+
+    @Override
+    public List<VentaResponseDto> listarPorId(Long idCliente) {
+        clienteRepository.findById(idCliente)
+                .orElseThrow(() -> new RecursosNoEncontradoException(
+                        "No se encontro el cliente con id " + idCliente
+                ));
+
+        return ventaRepository.findByClienteId(idCliente)
                 .stream()
                 .map(VentaMapper::toResponseDto)
                 .toList();

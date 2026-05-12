@@ -10,6 +10,7 @@ import com.gyl.CrudGyl.repository.ClienteRepository;
 import com.gyl.CrudGyl.service.ClienteService;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -23,6 +24,12 @@ public class ClienteServiceImpl implements ClienteService {
 
     @Override
     public ClienteReponseDto crear(ClienteRequestDto dto) {
+        if (clienteRepository.existsByCorreo(dto.correo())) {
+            throw new RecursosNoEncontradoException(
+                    "Ya existe un cliente con el correo " + dto.correo()
+            );
+        }
+
         Cliente cliente = ClienteMapper.toEntity(dto);
         Cliente guardado = clienteRepository.save(cliente);
 
@@ -41,7 +48,7 @@ public class ClienteServiceImpl implements ClienteService {
 
     @Override
     public List<ClienteReponseDto> listar(){
-        return clienteRepository.findAll()
+        return clienteRepository.findByDeleteFechaIsNull()
                 .stream()
                 .map(ClienteMapper::toResponseDto)
                 .toList();
@@ -49,14 +56,38 @@ public class ClienteServiceImpl implements ClienteService {
 
     @Override
     public ClienteReponseDto buscarPorId(Long id) {
-        Cliente cliente = clienteRepository.findById(id)
-                .orElseThrow(()-> new RecursosNoEncontradoException("No se encontro el clientee"));
-        return ClienteMapper.toResponseDto(cliente);
+        return clienteRepository.findById(id)
+                .filter(c -> c.getDeleteFecha() == null)
+                .map(ClienteMapper::toResponseDto)
+                .orElseThrow(()-> new RecursosNoEncontradoException("Este cliente esta dado de baja"));
+
     }
 
     @Override
-    public void eliminar(Long id) {
-        clienteRepository.deleteById(id);
-        System.out.println("Cliente eliminado");
+    public void darDeBaja(Long id) {
+        Cliente cliente = clienteRepository.findById(id)
+                .orElseThrow(() -> new RecursosNoEncontradoException(
+                        "No se encontro el cliente con id " + id
+                ));
+        cliente.setDeleteFecha(LocalDateTime.now());
+        clienteRepository.save(cliente);
     }
+
+    @Override
+    public void darDeAlta(Long id) {
+        Cliente cliente = clienteRepository.findById(id)
+                .orElseThrow(() -> new RecursosNoEncontradoException(
+                        "No se encontro el cliente con id " + id
+                ));
+
+        if (cliente.getDeleteFecha() == null) {
+            throw new RecursosNoEncontradoException(
+                    "El cliente con id " + id + " ya está activo"
+            );
+        }
+
+        cliente.setDeleteFecha(null);
+        clienteRepository.save(cliente);
+    }
+
 }

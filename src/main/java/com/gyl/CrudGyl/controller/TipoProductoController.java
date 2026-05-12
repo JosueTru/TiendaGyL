@@ -47,4 +47,16 @@ public class TipoProductoController {
     public TipoProductoResponseDto actualizar(@PathVariable Long id, @Valid @RequestBody TipoProductoRequestDto dto){
         return tipoProductoService.actualizar(id, dto);
     }
+
+    @DeleteMapping("/{id}")
+    public void darDeBaja(@PathVariable Long id) {
+        tipoProductoService.eliminar(id);
+    }
+
+
+    @PatchMapping("/alta/{id}")
+    public void darDeAlta(@PathVariable Long id) {
+        tipoProductoService.darDeAlta(id);
+
+    }
 }

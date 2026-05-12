@@ -36,4 +36,10 @@ public class VentaController {
     }
 
 
+    @GetMapping("/cliente/{idCliente}")
+    public List<VentaResponseDto> buscarPorCliente(@PathVariable Long idCliente) {
+        return ventaService.listarPorId(idCliente);
+    }
+
+
 }

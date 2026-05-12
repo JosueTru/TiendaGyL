@@ -16,4 +16,10 @@ public interface TipoProductoService {
     List<TipoProductoResponseDto> buscarPorNombre(String nombre);
 
     TipoProductoResponseDto actualizar(Long id, TipoProductoRequestDto dto);
+
+    void darDeBaja(Long id);
+
+    void darDeAlta(Long id);
+
+
 }
